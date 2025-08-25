@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Matemática Divertida - 9º Ano</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #1a2a6c, #b21f1f, #fdbb2d);
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background-color: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+        }
+        
+        header {
+            text-align: center;
+            padding: 30px;
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            margin-bottom: 25px;
+            position: relative;
+        }
+        
+        h1 {
+            color: white;
+            font-size: 2.8rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+            margin-bottom: 10px;
+        }
+        
+        .intro {
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 1.2rem;
+            padding: 0 20px;
+            color: #555;
+        }
+        
+        .grade {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            padding: 20px;
+        }
+        
+        .topic {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border-left: 5px solid #4facfe;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .topic:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        }
+        
+        .topic h2 {
+            color: #2c3e50;
+            padding-bottom: 15px;
+            margin-bottom: 15px;
+            border-bottom: 2px dashed #3498db;
+            display: flex;
+            align-items: center;
+        }
+        
+        .topic h2 i {
+            margin-right: 15px;
+            font-size: 1.8rem;
+            color: #3498db;
+        }
+        
+        .info-section {
+            margin-bottom: 20px;
+            padding: 15px;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+        }
+        
+        .info-section h3 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            font-size: 1.1rem;
+        }
+        
+        .info-section h3 i {
+            margin-right: 10px;
+            color: #e74c3c;
+        }
+        
+        .visual-aid {
+            background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            text-align: center;
+            border: 1px solid #90caf9;
+        }
+        
+        .interactive-area {
+            background: linear-gradient(135deg, #ffeb3b 0%, #ff9800 100%);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            text-align: center;
+        }
+        
+        button {
+            background: linear-gradient(135deg, #3498db 0%, #2c3e50 100%);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 1rem;
+            margin: 10px 5px;
+            transition: transform 0.2s, box-shadow 0.2s;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 10px rgba(0, 0, 0, 0.2);
+        }
+        
+        input {
+            padding: 10px;
+            border: 2px solid #3498db;
+            border-radius: 8px;
+            margin: 5px;
+            width: 100px;
+            text-align: center;
+            font-size: 1rem;
+        }
+        
+        .coordinate-system {
+            width: 100%;
+            height: 200px;
+            position: relative;
+            border: 2px solid #3498db;
+            border-radius: 8px;
+            margin: 15px 0;
+            background-color: #f8f9fa;
+        }
+        
+        .x-axis, .y-axis {
+            position: absolute;
+            background-color: #3498db;
+        }
+        
+        .x-axis {
+            width: 100%;
+            height: 2px;
+            top: 50%;
+            left: 0;
+        }
+        
+        .y-axis {
+            width: 2px;
+            height: 100%;
+            left: 50%;
+            top: 0;
+        }
+        
+        .point {
+            width: 12px;
+            height: 12px;
+            background-color: #e74c3c;
+            border-radius: 50%;
+            position: absolute;
+            transform: translate(-50%, -50%);
+        }
+        
+        .parabola {
+            position: absolute;
+            width: 80%;
+            height: 80%;
+            top: 10%;
+            left: 10%;
+            border: 2px dashed #e74c3c;
+            border-bottom: none;
+            border-radius: 50% 50% 0 0;
+        }
+        
+        .graph-container {
+            width: 100%;
+            height: 200px;
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-around;
+            margin: 20px 0;
+            padding: 0 15px;
+        }
+        
+        .graph-bar {
+            width: 50px;
+            background: linear-gradient(to top, #4facfe, #00f2fe);
+            margin: 0 10px;
+            position: relative;
+            border-top-left-radius: 8px;
+            border-top-right-radius: 8px;
+            box-shadow: 0 3px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        .graph-label {
+            position: absolute;
+            bottom: -30px;
+            left: 0;
+            right: 0;
+            text-align: center;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+        
+        .circle {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            margin: 15px auto;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+        
+        .polygon {
+            width: 150px;
+            height: 150px;
+            margin: 15px auto;
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            clip-path: polygon(50% 0%, 100% 38%, 82% 100%, 18% 100%, 0% 38%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 30px;
+            background: linear-gradient(135deg, #2c3e50 0%, #1a2a6c 100%);
+            color: white;
+            border-radius: 0 0 15px 15px;
+        }
+        
+        .controls {
+            display: flex;
+            justify-content: center;
+            margin: 20px 0;
+        }
+        
+        .controls button {
+            background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+            margin: 0 10px;
+        }
+        
+        @media (max-width: 768px) {
+            .grade {
+                grid-template-columns: 1fr;
+            }
+            
+            h1 {
+                font-size: 2.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-calculator"></i> Matemática Interativa - 9º Ano</h1>
+            <p style="color: white; font-size: 1.2rem;">Explore, aprenda e divirta-se com a matemática!</p>
+        </header>
+        
+        <div class="intro">
+            <p>Esta página contém todos os tópicos de matemática do 9º ano, com explicações claras, exemplos visuais e atividades interativas para facilitar seu aprendizado.</p>
+        </div>
+        
+        <div class="controls">
+            <button onclick="showAll()"><i class="fas fa-eye"></i> Expandir Tudo</button>
+            <button onclick="hideAll()"><i class="fas fa-eye-slash"></i> Recolher Tudo</button>
+        </div>
+        
+        <div class="grade">
+            <!-- Funções do 1º e 2º Grau -->
+            <div class="topic">
+                <h2><i class="fas fa-chart-line"></i> Funções do 1º e 2º Grau</h2>
+                <div class="info-section">
+                    <h3><i class="fas fa-question-circle"></i> O que é?</h3>
+                    <p>Funções matemáticas que relacionam variáveis através de expressões algébricas de primeiro e segundo grau, representadas graficamente por retas e parábolas.</p>
+                </div>
+                <div class="info-section">
+                    <h3><i class="fas fa-bullseye"></i> Para que serve?</h3>
+                    <p>Modelar situações do cotidiano que envolvem relações de proporcionalidade e variação quadrática.</p>
+                </div>
+                <div class="info-section">
+                    <h3><i class="fas fa-home"></i> Aplicação no cotidiano</h3>
+                    <p>Calcular trajetórias de projéteis, maximizar áreas, otimizar recursos, prever lucros em negócios.</p>
+                </div>
+                <div class="visual-aid">
+                    <h3>Gráfico de uma função quadrática:</h3>
+                    <div class="coordinate-system">
+                        <div class="x-axis"></div>
+                        <div class="y-axis"></div>
+                        <div class="parabola"></div>
+                        <div class="point" style="left: 50%; top: 30%; background-color: #3498db;"></div>
+                    </div>
+                    <p>Vértice da parábola: ponto de máximo ou mínimo</p>
+                </div>
+                <div class="interactive-area">
+                    <h3>Encontre as raízes:</h3>
+                    <p>Para a função f(x) = x² - 5x + 6, quais são as raízes?</p>
+                    <button onclick="alert('x² - 5x + 6 = 0 → (x-2)(x-3) = 0 → x=2 ou x=3!')">Ver resposta</button>
+                </div>
+            </div>
+            
+            <!-- Sistemas de Equações -->
+            <div class="topic">
+                <h2><i class="fas fa-project-diagram"></i> Sistemas de Equações</h2>
+                <div class="info-section">
+                    <h3><i class="fas fa-question-circle"></i> O que é?</h3>
+                    <p>Conjunto de duas ou mais equações com duas ou mais incógnitas que devem ser satisfeitas simultaneamente.</p>
+                </div>
+                <div class="info-section">
+                    <h3><i class="fas fa-bullseye"></i> Para que serve?</h3>
+                    <p>Resolver problemas que envolvem múltiplas condições e relações entre variáveis.</p>
+                </div>
+                <div class="info-section">
+                    <h3><i class="fas fa-home"></i> Aplicação no cotidiano</h3>
+                    <p>Calcular preços de diferentes produtos, determinar quantidades em misturas, resolver problemas de otimização.</p>
+                </div>
+                <div class="visual-aid">
+                    <h3>Métodos de resolução:</h3>
+                    <p>• Substituição</p>
+                    <p>• Adição</p>
+                    <p>• Comparação</p>
+                    <p>• Representação gráfica</p>
+                </div>
+                <div class="interactive-area">
+                    <h3>Resolva o sistema:</h3>
+                    <p>2x + y = 10</p>
+                    <p>x - y = 2</p>
+                    <button onclick="alert('Somando as equações: 3x = 12 → x = 4. Substituindo: 4 - y = 2 → y = 2!')">Ver resposta</button>
+                </div>
+            </div>
+            
+            <!-- Produtos Notáveis e Fatoração -->
+            <div class="topic">
+                <h2><i class="fas fa-cubes"></i> Produtos Notáveis e Fatoração</h2>
+                <div class="info-section">
+                    <h3><i class="fas fa-question-circle"></i> O que é?</h3>
+                    <p>Produtos notáveis: expressões algébricas que seguem padrões específicos. Fatoração: processo inverso que transforma expressões em produtos.</p>
+                </div>
+                <div class="info-section">
+                    <h3><i class="fas fa-bullseye"></i> Para que serve?</h3>
+                    <p>Simplificar cálculos algébricos, resolver equações, facilitar operações com expressões complexas.</p>
+                </div>
+                <div class="info-section">
+                    <h3><i class="fas fa-home"></i> Aplicação no cotidiano</h3>
+                    <p>Cálculo de áreas, simplificação de fórmulas, resolução de problemas de otimização, engenharia.</p>
+                </div>
+                <div class="visual-aid">
+                    <h3>Principais produtos notáveis:</h3>
+                    <p>(a + b)² = a² + 2ab + b²</p>
+                    <p>(a - b)² = a² - 2ab + b²</p>
+                    <p>(a + b)(a - b) = a² - b²</p>
+                </div>
+                <div class="interactive-area">
+                    <h3>Calcule o produto notável:</h3>
+                    <p>(x + 5)² = ?</p>
+                    <button onclick="alert('(x + 5)² = x² + 2·x·5 + 5² = x² + 10x + 25!')">Ver resposta</button>
+                </div>
+            </div>
+            
+            <!-- Radiciação e Potenciação -->
+            <div class="topic">
+                <h2><i class="fas fa-square-root-alt"></i> Radiciação e Potenciação</h2>
+                <div class="info-section">
+                    <h3><i class="fas fa-question-circle"></i> O que é?</h3>
+                    <p>Potenciação: operação que representa multiplicações repetidas. Radiciação: operação inversa à potenciação, com expoentes fracionários.</p>
+                </div>
+                <div class="info-section">
+                    <h3><i class="fas fa-bullseye"></i> Para que serve?</h3>
+                    <p>Calcular áreas e volumes, resolver problemas de crescimento exponencial, trabalhar com números muito grandes ou muito pequenos.</p>
+                </div>
+                <div class="info-section">
+                    <h3><i class="fas fa-home"></i> Aplicação no cotidiano</h3>
+                    <p>Cálculo de juros compostos, área de terrenos, volume de recipientes, notação científica.</p>
+                </div>
+                <div class="visual-aid">
+                    <h3>Expoentes fracionários:</h3>
+                    <p>a^(1/2) = √a</p>
+                    <p>a^(1/3) = ³√a</p>
+                    <p>a^(m/n) = ⁿ√(aᵐ)</p>
+                </div>
+                <div class="interactive-area">
+                    <h3>Converta para radical:</h3>
+                    <p>8^(2/3) = ?</p>
+                    <button onclick="alert('8^(2/3) = (³√8)² = 2² = 4!')">Ver resposta</button>
+                </div>
+            </div>
+            
+            <!-- Porcentagem e Juros -->
+            <div class="topic">
+                <h2><i class="fas fa-percent"></i> Porcentagem e Juros</h2>
+                <div class="info-section">
+                    <h3><i class="fas fa-question-circle"></i> O que é?</h3>
+                    <p>Porcentagem: fração de 100. Juros simples e compostos: acréscimos calculados sobre um valor inicial ao longo do tempo.</p>
+                </div>
+                <div class="info-section">
+                    <h3><i class="fas fa-bullseye"></i> Para que serve?</h3>
+                    <p>Calcular descontos, acréscimos, lucros, prejuízos, investimentos financeiros e empréstimos.</p>
+                </div>
+                <div class="info-section">
+                    <h3><i class="fas fa-home"></i> Aplicação no cotidiano</h3>
+                    <p>Compras com desconto, cálculo de impostos, aplicações financeiras, financiamentos, investimentos.</p>
+                </div>
+                <div class="visual-aid">
+                    <h3>Fórmula de juros compostos:</h3>
+                    <p>M = C × (1 + i)ᵗ</p>
+                    <p>Onde: M = montante, C = capital, i = taxa, t = tempo</p>
+                </div>
+                <div class="interactive-area">
+                    <h3>Calcule o montante:</h3>
+                    <p>R$ 1000,00 aplicados a 2% ao mês durante 5 meses (juros compostos).</p>
+                    <button onclick="alert('M = 1000 × (1 + 0,02)⁵ = 1000 × 1,104 = R$ 1104,08!')">Ver resposta</button>
+                </div>
+            </div>
+            
+            <!-- Geometria Plana -->
+            <div class="topic">
+                <h2><i class="fas fa-draw-polygon"></i> Geometria Plana</h2>
+                <div class="info-section">
+                    <h3><i class="fas fa-question-circle"></i> O que é?</h3>
+                    <p>Estudo das figuras bidimensionais, incluindo circunferências, polígonos regulares, cálculo de áreas e perímetros.</p>
+                </div>
+                <div class="info-section">
+                    <h3><i class="fas fa-bullseye"></i> Para que serve?</h3>
+                    <p>Compreender formas, tamanhos, posições relativas e propriedades das figuras no plano.</p>
+                </div>
+                <div class="info-section">
+                    <h3><i class="fas fa-home"></i> Aplicação no cotidiano</h3>
+                    <p>Arquitetura, design, navegação, artes, cortes de tecido, projetos de engenharia.</p>
+                </div>
+                <div class="visual-aid">
+                    <h3>Elementos da circunferência:</h3>
+                    <div class="circle">
+                        Raio (r)
+                    </div>
+                    <p>Diâmetro = 2 × raio</p>
+                </div>
+                <div class="interactive-area">
+                    <h3>Calcule a área:</h3>
+                    <p>Circunferência com raio de 7cm (use π = 3,14)</p>
+                    <button onclick="alert('A = π × r² = 3,14 × 49 = 153,86cm²!')">Ver resposta</button>
+                </div>
+            </div>
+            
+            <!-- Polígonos Regulares -->
+            <div class="topic">
+                <h2><i class="fas fa-shapes"></i> Polígonos Regulares</h2>
+                <div class="info-section">
+                    <h3><i class="fas fa-question-circle"></i> O que é?</h3>
+                    <p>Figuras geométricas planas com todos os lados e ângulos iguais, como triângulo equilátero, quadrado, pentágono regular, etc.</p>
+                </div>
+                <div class="info-section">
+                    <h3><i class="fas fa-bullseye"></i> Para que serve?</h3>
+                    <p>Estudar simetria, calcular áreas e perímetros de forma eficiente, aplicar em designs e construções.</p>
+                </div>
+                <div class="info-section">
+                    <h3><i class="fas fa-home"></i> Aplicação no cotidiano</h3>
+                    <p>Projetos de arquitetura, designs de produtos, artes, mosaicos, sinalização de trânsito.</p>
+                </div>
+                <div class="visual-aid">
+                    <h3>Pentágono regular:</h3>
+                    <div class="polygon">
+                        5 lados
+                    </div>
+                    <p>Ângulo interno: 108°</p>
+                </div>
+                <div class="interactive-area">
+                    <h3>Quantos lados tem um heptágono?</h3>
+                    <button onclick="alert('Um heptágono tem 7 lados!')">Ver resposta</button>
+                </div>
+            </div>
+            
+            <!-- Setores Circulares -->
+            <div class="topic">
+                <h2><i class="fas fa-circle"></i> Setores Circulares</h2>
+                <div class="info-section">
+                    <h3><i class="fas fa-question-circle"></i> O que é?</h3>
+                    <p>Região de um círculo delimitada por dois raios e um arco, semelhante a uma "fatia de pizza".</p>
+                </div>
+                <div class="info-section">
+                    <h3><i class="fas fa-bullseye"></i> Para que serve?</h3>
+                    <p>Calcular áreas e comprimentos de arcos em problemas envolvendo partes de círculos.</p>
+                </div>
+                <div class="info-section">
+                    <h3><i class="fas fa-home"></i> Aplicação no cotidiano</h3>
+                    <p>Calcular área de pizzas, tortas, design de logos, engenharia civil, setores de disco em computação.</p>
+                </div>
+                <div class="visual-aid">
+                    <h3>Área do setor circular:</h3>
+                    <p>A = (θ/360°) × π × r²</p>
+                    <p>Onde θ é o ângulo do setor</p>
+                </div>
+                <div class="interactive-area">
+                    <h3>Calcule a área do setor:</h3>
+                    <p>Raio: 10cm, ângulo: 90° (use π = 3,14)</p>
+                    <button onclick="alert('A = (90/360) × 3,14 × 100 = 0,25 × 314 = 78,5cm²!')">Ver resposta</button>
+                </div>
+            </div>
+            
+            <!-- Estatística e Probabilidade -->
+            <div class="topic">
+                <h2><i class="fas fa-chart-pie"></i> Estatística e Probabilidade</h2>
+                <div class="info-section">
+                    <h3><i class="fas fa-question-circle"></i> O que é?</h3>
+                    <p>Estatística: ciência que coleta, organiza e interpreta dados. Probabilidade: estudo da chance de eventos ocorrerem.</p>
+                </div>
+                <div class="info-section">
+                    <h3><i class="fas fa-bullseye"></i> Para que serve?</h3>
+                    <p>Tomar decisões com base em dados, prever resultados, entender tendências e padrões.</p>
+                </div>
+                <div class="info-section">
+                    <h3><i class="fas fa-home"></i> Aplicação no cotidiano</h3>
+                    <p>Pesquisas eleitorais, previsão do tempo, análise de investimentos, controle de qualidade, jogos.</p>
+                </div>
+                <div class="visual-aid">
+                    <h3>Medidas de tendência central:</h3>
+                    <p>Média: soma de todos os valores dividida pela quantidade</p>
+                    <p>Mediana: valor central quando os dados estão ordenados</p>
+                    <p>Moda: valor que mais se repete</p>
+                </div>
+                <div class="interactive-area">
+                    <h3>Calcule a média:</h3>
+                    <p>Notas: 7, 8, 6, 9, 5</p>
+                    <button onclick="alert('Média = (7+8+6+9+5)/5 = 35/5 = 7!')">Ver resposta</button>
+                </div>
+            </div>
+        </div>
+        
+        <footer>
+            <p>Aula Interativa de Matemática - 9º Ano</p>
+            <p>Recursos adaptados para facilitar o aprendizado</p>
+            <p>© 2023 - Todos os direitos reservados</p>
+        </footer>
+    </div>
+
+    <script>
+        // Script para adicionar interatividade adicional
+        function showAll() {
+            const contents = document.querySelectorAll('.info-section p, .visual-aid, .interactive-area');
+            contents.forEach(content => {
+                content.style.display = 'block';
+            });
+        }
+        
+        function hideAll() {
+            const contents = document.querySelectorAll('.info-section p, .visual-aid, .interactive-area');
+            contents.forEach(content => {
+                content.style.display = 'none';
+            });
+        }
+        
+        document.addEventListener('DOMContentLoaded', function() {
+            // Adicionar comportamento de alternância para as seções
+            const infoSections = document.querySelectorAll('.info-section');
+            
+            infoSections.forEach(section => {
+                const heading = section.querySelector('h3');
+                const content = section.querySelector('p');
+                
+                heading.addEventListener('click', () => {
+                    content.style.display = content.style.display === 'none' ? 'block' : 'none';
+                });
+            });
+        });
+    </script>
+</body>
+</html>
